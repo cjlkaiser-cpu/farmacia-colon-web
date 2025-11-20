@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="googlebot" content="noindex, nofollow">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Farmacia Colón | Majadahonda</title>
+    <meta name="description" content="Farmacia Colón en Majadahonda. Abiertos 365 días, 8:00-23:00. SPD, atención farmacéutica avanzada y seguimiento profesional con IA.">
+
+    <style>
+        :root {
+            --accent: #00bfa5; /* teal FarmaIA */
+            --accent-dark: #00927d;
+            --bg-body: #f4f6f8;
+            --text-main: #1f2933;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--bg-body);
+            color: var(--text-main);
+        }
+
+        header {
+            background: #ffffffee;
+            backdrop-filter: blur(8px);
+            padding: 14px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e0e7ef;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-mark {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            background: radial-gradient(circle at 20% 20%, #e0fff9, var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .brand-text-title {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .brand-text-tagline {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #4b5563;
+            margin-left: 20px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color: var(--accent-dark);
+        }
+
+        .hero {
+            background:
+                linear-gradient(135deg, #051622, #062b35 45%, #0b3b3f 70%, #0f766e 100%),
+                url("img/farmacia.jpg") center/cover no-repeat;
+            background-blend-mode: overlay;
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 50px 30px;
+            color: white;
+        }
+
+        .hero h1 {
+            margin: 0 0 10px 0;
+            font-size: clamp(2.3rem, 4vw, 3.1rem);
+        }
+
+        .hero p {
+            margin: 0 0 20px 0;
+            max-width: 480px;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #e5f5ff;
+        }
+
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .badge {
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.35);
+            backdrop-filter: blur(4px);
+        }
+
+        .badge-highlight {
+            background: rgba(0, 191, 165, 0.2);
+            border-color: var(--accent);
+        }
+
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn {
+            background: var(--accent);
+            color: white;
+            padding: 11px 18px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn:hover {
+            background: var(--accent-dark);
+        }
+
+        .btn.secondary {
+            background: transparent;
+            color: #e5f5ff;
+            border: 1px solid rgba(229,245,255,0.6);
+        }
+
+        .btn.secondary:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        main {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 32px 20px 60px;
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            margin: 0 0 10px;
+            font-size: 1.5rem;
+        }
+
+        .section-subtitle {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-bottom: 18px;
+        }
+
+        .services {
+            display: grid;
+            gap: 18px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+
+        .service-card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 16px 16px 18px;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.03);
+            border: 1px solid #e5e7eb;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+        }
+
+        .service-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: #ecfdf5;
+            color: #166534;
+            margin-bottom: 6px;
+        }
+
+        .service-card h3 {
+            margin: 4px 0 6px;
+            font-size: 1.02rem;
+        }
+
+        .service-card p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #4b5563;
+            line-height: 1.5;
+        }
+
+        .layout-two {
+            display: grid;
+            gap: 24px;
+            grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+            align-items: flex-start;
+        }
+
+        .contact-card, .info-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 18px 18px 20px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+        }
+
+        .contact-row {
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .contact-label {
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .horario-highlight {
+            background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin-top: 4px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .horario-highlight strong {
+            color: #065f46;
+            font-size: 1rem;
+        }
+
+        .horario-highlight small {
+            color: #047857;
+            font-size: 0.85rem;
+        }
+
+        .chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .chip {
+            font-size: 0.8rem;
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .map-placeholder {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px dashed #cbd5e1;
+            font-size: 0.85rem;
+            color: #6b7280;
+        }
+
+        .map-placeholder a {
+            color: var(--accent-dark);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .map-placeholder a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background: #020617;
+            color: #9ca3af;
+            padding: 20px;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding-inline: 18px;
+            }
+            .hero {
+                padding-inline: 18px;
+                padding-block: 40px;
+            }
+            main {
+                padding-inline: 16px;
+            }
+            .layout-two {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            nav a {
+                margin-left: 12px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <div class="brand-mark">FC</div>
+        <div>
+            <div class="brand-text-title">Farmacia Colón</div>
+            <div class="brand-text-tagline">Salud + IA farmacéutica</div>
+        </div>
+    </div>
+    <nav>
+        <a href="#servicios">Servicios</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-badges">
+            <span class="badge badge-highlight">🕐 Abierto 365 días · 8:00-23:00</span>
+            <span class="badge">SPD presencial + SPD Digital</span>
+            <span class="badge">Atención farmacéutica avanzada</span>
+        </div>
+        <h1>Tu farmacia de confianza, conectada con la mejor IA.</h1>
+        <p>
+            Farmacia Colón integra servicio cercano de barrio con herramientas inteligentes
+            para ayudarte a seguir tus tratamientos y cuidar de tu salud cada día.
+        </p>
+        <div class="btn-row">
+            <a href="https://wa.me/34XXXXXXXXX" class="btn">Escribir por WhatsApp</a>
+            <a href="#servicios" class="btn secondary">Ver servicios</a>
+        </div>
+    </div>
+</section>
+
+<main>
+    <section id="servicios">
+        <h2>Servicios</h2>
+        <p class="section-subtitle">Combinamos farmacia clásica, SPD y capa digital (FarmaIA) para un cuidado continuo.</p>
+        <div class="services">
+            <article class="service-card">
+                <span class="service-tag">SPD físico + seguimiento digital</span>
+                <h3>SPD – Sistemas Personalizados de Dosificación</h3>
+                <p>
+                    Organización semanal de la medicación y seguimiento activo de la adherencia.
+                    Ideal para pacientes crónicos, polimedicados o cuidadores.
+                </p>
+            </article>
+
+            <article class="service-card">
+                <span class="service-tag">Farmacia clínica</span>
+                <h3>Atención farmacéutica</h3>
+                <p>
+                    Revisión de medicación, detección de posibles interacciones y
+                    plan de uso seguro. Nos coordinamos con el resto de profesionales de salud.
+                </p>
+            </article>
+
+            <article class="service-card">
+                <span class="service-tag">Control en farmacia</span>
+                <h3>Parámetros de salud</h3>
+                <p>
+                    Medición de tensión arterial, glucosa capilar, peso y otros indicadores
+                    básicos con registro y seguimiento.
+                </p>
+            </article>
+
+            <article class="service-card">
+                <span class="service-tag">Dermofarmacia</span>
+                <h3>Cuidado de la piel</h3>
+                <p>
+                    Asesoramiento en rutina diaria, piel sensible, acné, fotoenvejecimiento
+                    y otros problemas frecuentes de la piel.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <section id="contacto" class="layout-two">
+        <div class="contact-card">
+            <h2>Contacto</h2>
+            <p class="section-subtitle">Estamos cerca para lo que necesites.</p>
+
+            <div class="contact-row">
+                <span class="contact-label">Dirección:</span>
+                <span> C/ San Andrés, 21, 28220 Majadahonda (Madrid)</span>
+            </div>
+
+            <div class="contact-row">
+                <span class="contact-label">Teléfono:</span>
+                <span> 91 XXX XX XX</span>
+            </div>
+
+            <div class="contact-row">
+                <span class="contact-label">WhatsApp:</span>
+                <span> +34 6XX XXX XXX</span>
+            </div>
+
+            <div class="contact-row">
+                <span class="contact-label">Horario:</span>
+                <div class="horario-highlight">
+                    <strong>Todos los días del año · 8:00–23:00</strong><br />
+                    <small>365 días disponibles para ti</small>
+                </div>
+            </div>
+
+            <div class="map-placeholder">
+                📍 Ubicación: <a href="https://www.google.com/maps/search/?api=1&query=C.+San+Andrés+21+Majadahonda+Madrid" target="_blank" rel="noopener noreferrer">ver en Google Maps</a>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <h2>Farmacia + IA (FarmaIA)</h2>
+            <p class="section-subtitle">Capa tecnológica al servicio del paciente, nunca al revés.</p>
+            <p style="font-size:0.93rem; margin-top:0;">
+                Estamos desplegando herramientas digitales para mejorar la adherencia a tratamientos,
+                detectar problemas de uso de medicación y ofrecer recordatorios inteligentes.
+            </p>
+            <div class="chip-row">
+                <span class="chip">Recordatorios de medicación</span>
+                <span class="chip">Alertas de fin de tratamiento</span>
+                <span class="chip">Seguimiento de SPD</span>
+                <span class="chip">Consejo farmacéutico asistido por IA</span>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>© 2025 Farmacia Colón · Majadahonda</p>
+    <p>Página informativa en desarrollo · No indexada en buscadores.</p>
+</footer>
+
+</body>
+</html>

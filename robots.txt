@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /
+
+# Farmacia Colón - Majadahonda
+# Web solo para uso regulatorio (licencia Sanidad)
+# No indexar en buscadores hasta nuevo aviso
